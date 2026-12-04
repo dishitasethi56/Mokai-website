@@ -102,11 +102,12 @@ const dishes=[
 {name:"Spiced Kairi Kombucha",cat:"kombucha",group:"drinks",price:250,desc:"Kombucha."},
 {name:"Rokum Ginger Kombucha",cat:"kombucha",group:"drinks",price:250,desc:"Kombucha."}
 ];
-const grid=document.querySelector('#menu-grid');let current='all';
+const grid=document.querySelector('#menu-grid');let current='top-picks';
+const topPickNames=new Set(['3 Mushroom Truffle Brie','Vanilla Matcha']);
 function render(){
  const q=document.querySelector('#menu-search').value.trim().toLocaleLowerCase();
  const list=dishes.filter(d=>{
-   const categoryMatch=current==='all'||(current==='drinks'?d.group==='drinks':(d.cat===current||(d.group==='drinks'&&d.cat===current)));
+   const categoryMatch=current==='top-picks'?topPickNames.has(d.name):(current==='all'||(current==='drinks'?d.group==='drinks':(d.cat===current||(d.group==='drinks'&&d.cat===current))));
    const searchMatch=!q||(d.name+' '+d.desc+' '+d.cat).toLocaleLowerCase().includes(q);
    return categoryMatch&&searchMatch;
  });
