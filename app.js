@@ -103,7 +103,15 @@ const dishes=[
 {name:"Rokum Ginger Kombucha",cat:"kombucha",group:"drinks",price:250,desc:"Kombucha."}
 ];
 const grid=document.querySelector('#menu-grid');let current='all';
-function render(){const q=document.querySelector('#menu-search').value.trim().toLowerCase();const list=dishes.filter(d=>(current==='all'||(current==='drinks'?d.group==='drinks':d.cat===current))&&(d.name+' '+d.desc).toLowerCase().includes(q));grid.innerHTML=list.length?list.map(d=>'<article class="menu-item"><span class="category">'+(d.group==='drinks'?d.cat.replace(/-/g,' '):d.cat)+'</span><span class="price">₹'+d.price+'</span><h3>'+d.name+'</h3><p>'+((d.group==='drinks'&&d.desc.includes(' · '))?d.desc.split(' · ').slice(1).join(' · '):d.desc)+'</p>'+(d.diet?'<span class="diet">'+d.diet+'</span>':'')+'</article>').join(''):'<p>No menu items match that search. Try another word ♡</p>'}
+function render(){
+ const q=document.querySelector('#menu-search').value.trim().toLocaleLowerCase();
+ const list=dishes.filter(d=>{
+   const categoryMatch=current==='all'||(current==='drinks'?d.group==='drinks':(d.cat===current||(d.group==='drinks'&&d.cat===current)));
+   const searchMatch=!q||(d.name+' '+d.desc+' '+d.cat).toLocaleLowerCase().includes(q);
+   return categoryMatch&&searchMatch;
+ });
+ grid.innerHTML=list.length?list.map(d=>'<article class="menu-item"><span class="category">'+(d.group==='drinks'?d.cat.replace(/-/g,' '):d.cat)+'</span><span class="price">₹'+d.price+'</span><h3>'+d.name+'</h3><p>'+((d.group==='drinks'&&d.desc.includes(' · '))?d.desc.split(' · ').slice(1).join(' · '):d.desc)+'</p>'+(d.diet?'<span class="diet">'+d.diet+'</span>':'')+'</article>').join(''):'<p>No menu items match that search. Try another word ♡</p>';
+}
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');current=b.dataset.filter;document.querySelector('#menu-search').value='';render()}));document.querySelector('#menu-search').addEventListener('input',render);render();
 document.querySelector('[data-drink-filter]').addEventListener('click',()=>{current='hot-coffee';document.querySelector('#menu-search').value='';document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter==='hot-coffee'));render()});
 const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰'}));
