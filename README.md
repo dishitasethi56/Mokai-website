@@ -1,6 +1,6 @@
-# MOKAI — A Little Pastel Dream
+# MOKAI — All Day Asian Café
 
-Independent student academic website concept inspired by MOKAI Day Asian Café, Pali Hill, Mumbai.
+Independent student academic website concept inspired by MOKAI All Day Asian Café, Pali Hill, Mumbai.
 
 ## Run locally
 Open `index.html` in a browser, or run a static server in this directory.
