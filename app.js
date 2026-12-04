@@ -103,7 +103,7 @@ const dishes=[
 {name:"Rokum Ginger Kombucha",cat:"kombucha",group:"drinks",price:250,desc:"Kombucha."}
 ];
 const grid=document.querySelector('#menu-grid');let current='top-picks';
-const topPickNames=new Set(['3 Mushroom Truffle Brie','Vanilla Matcha']);
+const topPickNames=new Set(['Edamame Avo Toast','Roasted Togarashi Potatoes with Truffle Aioli','Crispy Shrooms','Scallion Pesto Noodles with Sundried Tomatoes','3 Mushroom Truffle Brie','Poke Bowl','Tokyo Style Tiramisu','Vanilla Matcha']);
 function render(){
  const q=document.querySelector('#menu-search').value.trim().toLocaleLowerCase();
  const list=dishes.filter(d=>{
