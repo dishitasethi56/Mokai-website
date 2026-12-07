@@ -111,9 +111,42 @@ function render(){
    const searchMatch=!q||(d.name+' '+d.desc+' '+d.cat).toLocaleLowerCase().includes(q);
    return categoryMatch&&searchMatch;
  });
- grid.innerHTML=list.length?list.map(d=>'<article class="menu-item"><span class="category">'+(d.group==='drinks'?d.cat.replace(/-/g,' '):d.cat)+'</span><span class="price">₹'+d.price+'</span><h3>'+d.name+'</h3><p>'+((d.group==='drinks'&&d.desc.includes(' · '))?d.desc.split(' · ').slice(1).join(' · '):d.desc)+'</p>'+(d.diet?'<span class="diet">'+d.diet+'</span>':'')+'</article>').join(''):'<p>No menu items match that search. Try another word ♡</p>';
+ grid.innerHTML=list.length?list.map(d=>'<article class="menu-item"><span class="category">'+(d.group==='drinks'?d.cat.replace(/-/g,' '):d.cat)+'</span><span class="price">₹'+d.price+'</span><h3>'+d.name+'</h3><p>'+((d.group==='drinks'&&d.desc.includes(' · '))?d.desc.split(' · ').slice(1).join(' · '):d.desc)+'</p>'+(d.diet?'<span class="diet">'+d.diet+'</span>':'')+'<button class="add-to-cart" type="button" data-add="'+dishes.indexOf(d)+'">＋ Add to bag</button></article>').join(''):'<p>No menu items match that search. Try another word ♡</p>';
 }
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');current=b.dataset.filter;document.querySelector('#menu-search').value='';render()}));document.querySelector('#menu-search').addEventListener('input',render);render();
+const cart=new Map();
+const cartSection=document.querySelector('#order-cart');
+const cartItems=document.querySelector('#cart-items');
+const cartCount=document.querySelector('#cart-count');
+const cartSubtotal=document.querySelector('#cart-subtotal');
+const money=value=>'₹'+value.toLocaleString('en-IN');
+function updateCart(){
+ const entries=[...cart.entries()];
+ const count=entries.reduce((sum,[,qty])=>sum+qty,0);
+ const total=entries.reduce((sum,[index,qty])=>sum+dishes[index].price*qty,0);
+ cartCount.textContent=count;
+ document.querySelector('#cart-open').innerHTML='View your bag · <span id="cart-count">'+count+'</span> item'+(count===1?'':'s');
+ cartSubtotal.textContent=money(total);
+ cartItems.innerHTML=entries.length?entries.map(([index,qty])=>{const d=dishes[index];return '<div class="cart-line"><div><strong>'+d.name+'</strong><span>'+money(d.price)+' each</span></div><div class="quantity-control"><button type="button" data-qty="'+index+'" data-change="-1" aria-label="Remove one">−</button><span>'+qty+'</span><button type="button" data-qty="'+index+'" data-change="1" aria-label="Add one">＋</button></div><strong>'+money(d.price*qty)+'</strong></div>'}).join(''):'<p class="cart-empty">Your bag is empty for now. Add something delicious from the menu ♡</p>';
+}
+grid.addEventListener('click',event=>{const button=event.target.closest('[data-add]');if(!button)return;const index=Number(button.dataset.add);cart.set(index,(cart.get(index)||0)+1);updateCart();button.textContent='Added ✓'});
+cartItems.addEventListener('click',event=>{const button=event.target.closest('[data-qty]');if(!button)return;const index=Number(button.dataset.qty);const next=(cart.get(index)||0)+Number(button.dataset.change);if(next<=0)cart.delete(index);else cart.set(index,next);updateCart()});
+function showCart(){cartSection.hidden=false;cartSection.scrollIntoView({behavior:'smooth',block:'start'})}
+document.querySelector('#cart-open').addEventListener('click',showCart);
+document.querySelector('#continue-menu').addEventListener('click',()=>document.querySelector('#menu').scrollIntoView({behavior:'smooth',block:'start'}));
+function buildOrderMessage(){
+ const form=document.querySelector('#checkout-form');
+ if(!form.reportValidity())return null;
+ if(!cart.size){alert('Your bag is empty. Please add an item before checkout.');return null}
+ const data=new FormData(form);
+ const lines=[...cart.entries()].map(([index,qty])=>{const d=dishes[index];return qty+' × '+d.name+' — '+money(d.price*qty)});
+ const total=[...cart.entries()].reduce((sum,[index,qty])=>sum+dishes[index].price*qty,0);
+ return 'Hello MOKAI! I would like to enquire about this order:\n\n'+lines.join('\n')+'\n\nSubtotal: '+money(total)+'\n\nName: '+data.get('customerName')+'\nPhone: '+data.get('phone')+'\nPickup / delivery details: '+(data.get('address')||'Not specified')+'\nSpecial instructions: '+(data.get('notes')||'None')+'\n\nPlease confirm availability and the final amount. Thank you!';
+}
+document.querySelector('#send-whatsapp').addEventListener('click',()=>{const message=buildOrderMessage();if(message)window.open('https://wa.me/919820983607?text='+encodeURIComponent(message),'_blank','noopener')});
+document.querySelector('#send-email').addEventListener('click',()=>{const message=buildOrderMessage();if(message){window.location.href='mailto:cafe@mokai.in?subject='+encodeURIComponent('MOKAI order enquiry')+'&body='+encodeURIComponent(message)}});
+updateCart();
+
 document.querySelector('[data-drink-filter]').addEventListener('click',()=>{current='hot-coffee';document.querySelector('#menu-search').value='';document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter==='hot-coffee'));render()});
 const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰'}));
 const modal=document.querySelector('#lightbox');document.querySelectorAll('.gallery-tile').forEach(b=>b.addEventListener('click',()=>{modal.querySelector('img').src=b.dataset.full;modal.classList.add('open');modal.querySelector('button').focus()}));function closeModal(){modal.classList.remove('open')}modal.querySelector('button').addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
