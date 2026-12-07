@@ -85,25 +85,3 @@
 .menu-quantity span{min-width:25px;text-align:center;font-size:12px;font-weight:700}
 .menu-item{padding-bottom:22px}
 @media(max-width:760px){.nav-cart{padding:8px 11px;font-size:11px}.site-header{gap:10px}.nav-cart span{min-width:20px;height:20px}}
-
-/* MOKAI single-page navigation: keep every destination visible and easy to tap. */
-.site-header{height:auto;min-height:82px;gap:18px;padding:8px 4vw}
-.site-header .brand{flex:0 0 auto}
-.site-header .nav{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.8vw,25px);flex:1;min-width:0;font-size:clamp(10px,.85vw,12px);white-space:nowrap}
-.site-header .nav a{display:inline-flex;align-items:center;min-height:40px;padding:4px 0;position:relative;z-index:2;pointer-events:auto}
-.site-header .nav a:hover{color:#bd6f91}
-.site-header .nav-cart{flex:0 0 auto;position:relative;z-index:3;pointer-events:auto}
-.site-header .menu-toggle{display:none}
-@media(max-width:900px) and (min-width:651px){
- .site-header{gap:10px;padding-inline:2vw}
- .site-header .brand-logo{width:54px;height:54px}
- .site-header .nav{gap:11px;font-size:10px}
- .site-header .nav-cart{padding:7px 9px}
-}
-@media(max-width:650px){
- .site-header{position:sticky;top:0;display:flex;flex-wrap:wrap;min-height:0;height:auto;padding:6px 4vw 8px;gap:4px 10px}
- .site-header .brand-logo{width:48px;height:48px}
- .site-header .nav{order:3;display:flex;flex:0 0 100%;width:100%;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;gap:20px;padding:4px 2px 8px;white-space:nowrap;scrollbar-width:thin}
- .site-header .nav a{flex:0 0 auto;min-height:34px;font-size:11px}
- .site-header .nav-cart{margin-left:auto;padding:7px 11px}
-}
