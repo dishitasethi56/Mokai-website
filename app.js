@@ -111,9 +111,9 @@ function render(){
    const searchMatch=!q||(d.name+' '+d.desc+' '+d.cat).toLocaleLowerCase().includes(q);
    return categoryMatch&&searchMatch;
  });
- grid.innerHTML=list.length?list.map(d=>'<article class="menu-item"><span class="category">'+(d.group==='drinks'?d.cat.replace(/-/g,' '):d.cat)+'</span><span class="price">₹'+d.price+'</span><h3>'+d.name+'</h3><p>'+((d.group==='drinks'&&d.desc.includes(' · '))?d.desc.split(' · ').slice(1).join(' · '):d.desc)+'</p>'+(d.diet?'<span class="diet">'+d.diet+'</span>':'')+'<button class="add-to-cart" type="button" data-add="'+dishes.indexOf(d)+'">＋ Add to bag</button></article>').join(''):'<p>No menu items match that search. Try another word ♡</p>';
+ grid.innerHTML=list.length?list.map(d=>{const index=dishes.indexOf(d),qty=cart.get(index)||0;return '<article class="menu-item"><span class="category">'+(d.group==='drinks'?d.cat.replace(/-/g,' '):d.cat)+'</span><span class="price">₹'+d.price+'</span><h3>'+d.name+'</h3><p>'+((d.group==='drinks'&&d.desc.includes(' · '))?d.desc.split(' · ').slice(1).join(' · '):d.desc)+'</p>'+(d.diet?'<span class="diet">'+d.diet+'</span>':'')+'<div class="menu-quantity"><button type="button" data-menu-qty="'+index+'" data-change="-1" aria-label="Remove one">−</button><span>'+qty+'</span><button type="button" data-menu-qty="'+index+'" data-change="1" aria-label="Add one">＋</button></div></article>'}).join(''):'<p>No menu items match that search. Try another word ♡</p>';
 }
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');current=b.dataset.filter;document.querySelector('#menu-search').value='';render()}));document.querySelector('#menu-search').addEventListener('input',render);render();
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');current=b.dataset.filter;document.querySelector('#menu-search').value='';render()}));document.querySelector('#menu-search').addEventListener('input',render);
 const cart=new Map();
 const cartSection=document.querySelector('#order-cart');
 const cartItems=document.querySelector('#cart-items');
@@ -124,15 +124,15 @@ function updateCart(){
  const entries=[...cart.entries()];
  const count=entries.reduce((sum,[,qty])=>sum+qty,0);
  const total=entries.reduce((sum,[index,qty])=>sum+dishes[index].price*qty,0);
- document.querySelector('#cart-count').textContent=count;
- document.querySelector('#cart-open').innerHTML='View your bag · <span id="cart-count">'+count+'</span> item'+(count===1?'':'s');
+ document.querySelector('#nav-cart-count').textContent=count;
  cartSubtotal.textContent=money(total);
  cartItems.innerHTML=entries.length?entries.map(([index,qty])=>{const d=dishes[index];return '<div class="cart-line"><div><strong>'+d.name+'</strong><span>'+money(d.price)+' each</span></div><div class="quantity-control"><button type="button" data-qty="'+index+'" data-change="-1" aria-label="Remove one">−</button><span>'+qty+'</span><button type="button" data-qty="'+index+'" data-change="1" aria-label="Add one">＋</button></div><strong>'+money(d.price*qty)+'</strong></div>'}).join(''):'<p class="cart-empty">Your bag is empty for now. Add something delicious from the menu ♡</p>';
+ render();
 }
-grid.addEventListener('click',event=>{const button=event.target.closest('[data-add]');if(!button)return;const index=Number(button.dataset.add);cart.set(index,(cart.get(index)||0)+1);updateCart();button.textContent='Added ✓'});
+grid.addEventListener('click',event=>{const button=event.target.closest('[data-menu-qty]');if(!button)return;const index=Number(button.dataset.menuQty);const next=(cart.get(index)||0)+Number(button.dataset.change);if(next<=0)cart.delete(index);else cart.set(index,next);updateCart()});
 cartItems.addEventListener('click',event=>{const button=event.target.closest('[data-qty]');if(!button)return;const index=Number(button.dataset.qty);const next=(cart.get(index)||0)+Number(button.dataset.change);if(next<=0)cart.delete(index);else cart.set(index,next);updateCart()});
 function showCart(){cartSection.hidden=false;cartSection.scrollIntoView({behavior:'smooth',block:'start'})}
-document.querySelector('#cart-open').addEventListener('click',showCart);
+document.querySelector('#cart-nav').addEventListener('click',event=>{event.preventDefault();showCart()});
 document.querySelector('#continue-menu').addEventListener('click',()=>document.querySelector('#menu').scrollIntoView({behavior:'smooth',block:'start'}));
 function buildOrderMessage(){
  const form=document.querySelector('#checkout-form');
