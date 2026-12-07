@@ -85,3 +85,57 @@
 .menu-quantity span{min-width:25px;text-align:center;font-size:12px;font-weight:700}
 .menu-item{padding-bottom:22px}
 @media(max-width:760px){.nav-cart{padding:8px 11px;font-size:11px}.site-header{gap:10px}.nav-cart span{min-width:20px;height:20px}}
+
+
+/* Mobile navigation: keep every tab in one compact, swipeable row */
+@media (max-width: 650px) {
+  .site-header {
+    height: auto;
+    min-height: 68px;
+    padding: 8px 5vw 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 0;
+  }
+  .site-header .brand { grid-column: 1; grid-row: 1; }
+  .site-header .brand-logo { width: 54px; height: 54px; }
+  .site-header .nav-cart { grid-column: 2; grid-row: 1; }
+  .site-header .menu-toggle { display: none !important; }
+  .site-header .nav,
+  .site-header .nav.open {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex !important;
+    position: static;
+    width: 100%;
+    min-width: 0;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 9px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 8px 0 11px;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .site-header .nav a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 7px 13px;
+    border: 1px solid #ead6d9;
+    border-radius: 20px;
+    background: #fffaf7;
+    white-space: nowrap;
+    font-size: 11px;
+    line-height: 1;
+  }
+}
