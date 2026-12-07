@@ -114,7 +114,8 @@ function render(){
  grid.innerHTML=list.length?list.map(d=>{const index=dishes.indexOf(d),qty=cart.get(index)||0;return '<article class="menu-item"><span class="category">'+(d.group==='drinks'?d.cat.replace(/-/g,' '):d.cat)+'</span><span class="price">₹'+d.price+'</span><h3>'+d.name+'</h3><p>'+((d.group==='drinks'&&d.desc.includes(' · '))?d.desc.split(' · ').slice(1).join(' · '):d.desc)+'</p>'+(d.diet?'<span class="diet">'+d.diet+'</span>':'')+'<div class="menu-quantity"><button type="button" data-menu-qty="'+index+'" data-change="-1" aria-label="Remove one">−</button><span>'+qty+'</span><button type="button" data-menu-qty="'+index+'" data-change="1" aria-label="Add one">＋</button></div></article>'}).join(''):'<p>No menu items match that search. Try another word ♡</p>';
 }
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');current=b.dataset.filter;document.querySelector('#menu-search').value='';render()}));document.querySelector('#menu-search').addEventListener('input',render);
-const cart=new Map();
+const savedCart=(()=>{try{return JSON.parse(localStorage.getItem('mokai-cart-v1')||'{}')}catch(e){return {}}})();
+const cart=new Map(Object.entries(savedCart).map(([k,v])=>[Number(k),Number(v)]).filter(([k,v])=>Number.isInteger(k)&&k>=0&&v>0));
 const cartSection=document.querySelector('#order-cart');
 const cartItems=document.querySelector('#cart-items');
 const cartCount=document.querySelector('#cart-count');
@@ -125,6 +126,7 @@ function updateCart(){
  const count=entries.reduce((sum,[,qty])=>sum+qty,0);
  const total=entries.reduce((sum,[index,qty])=>sum+dishes[index].price*qty,0);
  document.querySelector('#nav-cart-count').textContent=count;
+ try{localStorage.setItem('mokai-cart-v1',JSON.stringify(Object.fromEntries(cart)))}catch(e){}
  cartSubtotal.textContent=money(total);
  cartItems.innerHTML=entries.length?entries.map(([index,qty])=>{const d=dishes[index];return '<div class="cart-line"><div><strong>'+d.name+'</strong><span>'+money(d.price)+' each</span></div><div class="quantity-control"><button type="button" data-qty="'+index+'" data-change="-1" aria-label="Remove one">−</button><span>'+qty+'</span><button type="button" data-qty="'+index+'" data-change="1" aria-label="Add one">＋</button></div><strong>'+money(d.price*qty)+'</strong></div>'}).join(''):'<p class="cart-empty">Your bag is empty for now. Add something delicious from the menu ♡</p>';
  render();
@@ -146,6 +148,7 @@ function buildOrderMessage(){
 document.querySelector('#send-whatsapp').addEventListener('click',()=>{const message=buildOrderMessage();if(message)window.open('https://wa.me/919820983607?text='+encodeURIComponent(message),'_blank','noopener')});
 document.querySelector('#send-email').addEventListener('click',()=>{const message=buildOrderMessage();if(message){window.location.href='mailto:cafe@mokai.in?subject='+encodeURIComponent('MOKAI order enquiry')+'&body='+encodeURIComponent(message)}});
 updateCart();
+if(location.hash==='#order-cart')showCart();
 
 document.querySelector('[data-drink-filter]').addEventListener('click',()=>{current='hot-coffee';document.querySelector('#menu-search').value='';document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter==='hot-coffee'));render()});
 const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰'}));
