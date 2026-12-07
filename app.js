@@ -124,7 +124,7 @@ function updateCart(){
  const entries=[...cart.entries()];
  const count=entries.reduce((sum,[,qty])=>sum+qty,0);
  const total=entries.reduce((sum,[index,qty])=>sum+dishes[index].price*qty,0);
- cartCount.textContent=count;
+ document.querySelector('#cart-count').textContent=count;
  document.querySelector('#cart-open').innerHTML='View your bag · <span id="cart-count">'+count+'</span> item'+(count===1?'':'s');
  cartSubtotal.textContent=money(total);
  cartItems.innerHTML=entries.length?entries.map(([index,qty])=>{const d=dishes[index];return '<div class="cart-line"><div><strong>'+d.name+'</strong><span>'+money(d.price)+' each</span></div><div class="quantity-control"><button type="button" data-qty="'+index+'" data-change="-1" aria-label="Remove one">−</button><span>'+qty+'</span><button type="button" data-qty="'+index+'" data-change="1" aria-label="Add one">＋</button></div><strong>'+money(d.price*qty)+'</strong></div>'}).join(''):'<p class="cart-empty">Your bag is empty for now. Add something delicious from the menu ♡</p>';
