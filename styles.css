@@ -75,3 +75,13 @@
 .button-outline{border:1px solid #b47d91;background:transparent;color:#765262}
 .cart-section[hidden]{display:none}
 @media(max-width:760px){.cart-layout{grid-template-columns:1fr}.cart-card,.checkout-card{padding:21px}.cart-line{grid-template-columns:minmax(0,1fr) auto}.cart-line>strong{grid-column:2;justify-self:end}.cart-open{margin-left:0}.menu-item p{max-width:100%}}
+
+/* Compact menu quantity controls and persistent header cart */
+.nav-cart{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border:1px solid #bd7892;border-radius:6px;background:#fff7f5;color:#765064;font-size:12px;font-weight:700;white-space:nowrap}
+.nav-cart span{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:50%;background:#bd7892;color:#fff;font-size:11px}
+.menu-quantity{display:flex;align-items:center;justify-content:space-between;width:92px;height:34px;margin-top:16px;border:1px solid #bd7892;border-radius:6px;background:#fff;color:#765064;overflow:hidden}
+.menu-quantity button{width:31px;height:32px;border:0;background:#fff;color:#9a5d78;font-size:19px;font-weight:600;cursor:pointer}
+.menu-quantity button:hover{background:#f8e9ed}
+.menu-quantity span{min-width:25px;text-align:center;font-size:12px;font-weight:700}
+.menu-item{padding-bottom:22px}
+@media(max-width:760px){.nav-cart{padding:8px 11px;font-size:11px}.site-header{gap:10px}.nav-cart span{min-width:20px;height:20px}}
