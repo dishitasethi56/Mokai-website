@@ -11,10 +11,31 @@
 <body>
 <script>try{if(localStorage.getItem("mokaiIntroSeen"))document.documentElement.classList.add("mokai-intro-seen");else localStorage.setItem("mokaiIntroSeen","1")}catch(e){}</script>
 <div class="mokai-intro" id="mokai-intro" aria-label="Welcome to MOKAI" aria-hidden="true">
-  <svg class="intro-cloud intro-cloud-left" viewBox="0 0 520 300" aria-hidden="true"><path d="M0 205 C35 175 45 120 105 120 C120 45 225 25 270 95 C320 30 420 55 430 135 C480 115 525 155 520 205 C485 250 425 260 365 245 C285 285 205 260 160 245 C95 275 35 250 0 205Z"/></svg>
-  <svg class="intro-cloud intro-cloud-right" viewBox="0 0 520 300" aria-hidden="true"><path d="M0 205 C35 175 45 120 105 120 C120 45 225 25 270 95 C320 30 420 55 430 135 C480 115 525 155 520 205 C485 250 425 260 365 245 C285 285 205 260 160 245 C95 275 35 250 0 205Z"/></svg>
+  <div class="cloud-curtain cloud-curtain-left">
+    <svg viewBox="0 0 900 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><g id="kumo" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-95 20 C-65 20 -65 -20 -28 -20 C-8 -20 -2 -4 0 8 C5 -25 48 -34 65 -9 C89 -34 129 -13 125 17 C158 0 185 27 166 53 C151 75 118 72 101 61 C81 89 35 84 23 59 C-7 79 -47 66 -43 38 C-67 52 -94 44 -95 20Z" stroke="#073f67" stroke-width="8"/>
+        <path d="M-76 22 C-49 22 -47 -1 -25 -1 C-8 -1 -7 17 4 23 C10 -7 44 -19 59 2 C76 -16 107 -3 104 20 C129 12 148 31 135 47 C120 63 96 53 87 43 C67 69 37 67 24 44 C3 62 -27 52 -27 32 C-46 43 -67 38 -76 22Z" stroke="#39b8c1" stroke-width="7"/>
+        <path d="M-34 20 C-18 10 -20 -8 -3 -10 C14 -12 22 5 13 16 C3 27 -9 27 -16 39 M42 9 C48 -8 70 -7 76 8 C82 22 67 31 55 27" stroke="#d6ad45" stroke-width="5"/>
+      </g></defs>
+      <rect width="900" height="1000" fill="#f4ead9"/>
+      <g opacity=".98"><use href="#kumo" transform="translate(80 130) scale(1.7)"/><use href="#kumo" transform="translate(570 90) scale(1.1)"/><use href="#kumo" transform="translate(250 390) scale(1.5)"/><use href="#kumo" transform="translate(710 520) scale(1.55)"/><use href="#kumo" transform="translate(80 760) scale(1.4)"/><use href="#kumo" transform="translate(520 900) scale(1.7)"/><use href="#kumo" transform="translate(780 270) scale(.9)"/><use href="#kumo" transform="translate(360 640) scale(.85)"/></g>
+      <path d="M0 0H900V1000H0Z" fill="none" stroke="#d4b66d" stroke-width="12" opacity=".35"/>
+    </svg>
+  </div>
+  <div class="cloud-curtain cloud-curtain-right">
+    <svg viewBox="0 0 900 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><g id="kumo-r" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-95 20 C-65 20 -65 -20 -28 -20 C-8 -20 -2 -4 0 8 C5 -25 48 -34 65 -9 C89 -34 129 -13 125 17 C158 0 185 27 166 53 C151 75 118 72 101 61 C81 89 35 84 23 59 C-7 79 -47 66 -43 38 C-67 52 -94 44 -95 20Z" stroke="#073f67" stroke-width="8"/>
+        <path d="M-76 22 C-49 22 -47 -1 -25 -1 C-8 -1 -7 17 4 23 C10 -7 44 -19 59 2 C76 -16 107 -3 104 20 C129 12 148 31 135 47 C120 63 96 53 87 43 C67 69 37 67 24 44 C3 62 -27 52 -27 32 C-46 43 -67 38 -76 22Z" stroke="#39b8c1" stroke-width="7"/>
+        <path d="M-34 20 C-18 10 -20 -8 -3 -10 C14 -12 22 5 13 16 C3 27 -9 27 -16 39 M42 9 C48 -8 70 -7 76 8 C82 22 67 31 55 27" stroke="#d6ad45" stroke-width="5"/>
+      </g></defs>
+      <rect width="900" height="1000" fill="#f4ead9"/>
+      <g opacity=".98"><use href="#kumo-r" transform="translate(80 130) scale(1.7)"/><use href="#kumo-r" transform="translate(570 90) scale(1.1)"/><use href="#kumo-r" transform="translate(250 390) scale(1.5)"/><use href="#kumo-r" transform="translate(710 520) scale(1.55)"/><use href="#kumo-r" transform="translate(80 760) scale(1.4)"/><use href="#kumo-r" transform="translate(520 900) scale(1.7)"/><use href="#kumo-r" transform="translate(780 270) scale(.9)"/><use href="#kumo-r" transform="translate(360 640) scale(.85)"/></g>
+      <path d="M0 0H900V1000H0Z" fill="none" stroke="#d4b66d" stroke-width="12" opacity=".35"/>
+    </svg>
+  </div>
   <div class="intro-welcome"><span class="intro-kicker">A LITTLE PLACE TO PAUSE</span><img src="images/mokai-logo.jpg" alt="MOKAI — All Day Asian Café"><span class="intro-tagline">A little MOKAI magic</span></div>
-  <span class="intro-spark intro-spark-one">✿</span><span class="intro-spark intro-spark-two">✧</span>
 </div>
 <div class="notice">STUDENT PROJECT · Independent academic design concept · Not the official MOKAI website · No real orders or reservations accepted.</div>
 <header class="site-header"><a class="brand" href="#home" aria-label="MOKAI home"><img class="brand-logo" src="images/mokai-logo.jpg" alt="MOKAI — All Day Asian Café logo"></a>
