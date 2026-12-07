@@ -162,3 +162,23 @@
 
 /* Skip the welcome animation on repeat visits */
 html.mokai-intro-seen .mokai-intro{display:none!important}
+
+
+/* Full-screen Japanese kumo cloud reveal */
+.mokai-intro{position:fixed;inset:0;z-index:99999;display:block;overflow:hidden;background:#f4ead9;pointer-events:none;animation:kumo-intro-clear .7s ease 2.65s forwards}
+.cloud-curtain{position:absolute;top:0;width:50.2%;height:100%;overflow:hidden;background:#f4ead9;will-change:transform,opacity}
+.cloud-curtain svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 1px #c7a75c)}
+.cloud-curtain-left{left:0;animation:kumo-left-open 1.25s cubic-bezier(.7,0,.2,1) 1.9s forwards}
+.cloud-curtain-right{right:0;animation:kumo-right-open 1.25s cubic-bezier(.7,0,.2,1) 1.9s forwards}
+.cloud-curtain-right svg{transform:scaleX(-1)}
+.intro-welcome{position:absolute;z-index:4;left:50%;top:50%;width:min(80vw,360px);transform:translate(-50%,-50%) scale(.97);display:flex;flex-direction:column;align-items:center;gap:13px;opacity:0;animation:kumo-logo-show .75s ease .9s forwards,kumo-logo-hide .35s ease 2.15s forwards}
+.intro-welcome img{display:block;width:min(190px,42vw);height:auto;max-height:150px;object-fit:contain;mix-blend-mode:multiply}
+.intro-kicker{font:600 9px var(--sans);letter-spacing:.25em;color:#174e69}
+.intro-tagline{font:italic 25px var(--serif);color:#0e6575}
+@keyframes kumo-logo-show{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes kumo-logo-hide{to{opacity:0;transform:translate(-50%,-50%) scale(1.03)}}
+@keyframes kumo-left-open{to{transform:translateX(-103%);opacity:0}}
+@keyframes kumo-right-open{to{transform:translateX(103%);opacity:0}}
+@keyframes kumo-intro-clear{to{opacity:0;visibility:hidden}}
+@media(max-width:600px){.cloud-curtain{width:50.5%}.intro-welcome img{width:min(160px,45vw)}.intro-tagline{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.mokai-intro{display:none!important}}
