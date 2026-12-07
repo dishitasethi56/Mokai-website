@@ -159,3 +159,6 @@
 @keyframes intro-screen-out{to{opacity:0;visibility:hidden}}
 @media(max-width:600px){.intro-cloud{width:88vw}.intro-cloud-left{top:30%;left:-24%}.intro-cloud-right{right:-24%;bottom:25%}.intro-welcome img{width:min(165px,48vw)}.intro-tagline{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.mokai-intro{display:none}.intro-cloud,.intro-welcome,.intro-spark{animation:none}}
+
+/* Skip the welcome animation on repeat visits */
+html.mokai-intro-seen .mokai-intro{display:none!important}
